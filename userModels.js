@@ -12,15 +12,15 @@ const userModel = new mongoose.Schema(
             required: [true, 'El nombre de usuario es obligatorio'],  // No puedo crear un usuario sin este campo
             unique: true,        // Cada usuario debe tener un nombre único, no puedo repetirlos
             trim: true,          // Elimino espacios en blanco al inicio y al final automáticamente
-            minlength: [3, 'El nombre de usuario debe tener al menos 3 caracteres'],  // Longitud mínima
-            maxlength: [30, 'El nombre de usuario no puede superar 30 caracteres']    // Longitud máxima
+            minlength: [6, 'El nombre de usuario debe tener al menos 6caracteres'],  // Longitud mínima
+            maxlength: [20, 'El nombre de usuario no puede superar 20 caracteres']    // Longitud máxima
         },
         
         // Campo para almacenar la contraseña del usuario
         password: {
             type: String,        // También es texto
             required: [true, 'La contraseña es obligatoria'],  // No puedo crear un usuario sin contraseña
-            minlength: [4, 'La contraseña debe tener al menos 4 caracteres']  // Seguridad básica: mínimo 4 caracteres
+            minlength: [6, 'La contraseña debe tener al menos 6 caracteres']  // Seguridad básica: mínimo 6 caracteres
             // NOTA IMPORTANTE: En un proyecto real, jamás guardaría la contraseña en texto plano
             // Debería usar bcrypt para encriptarla antes de guardarla en la base de datos
         }

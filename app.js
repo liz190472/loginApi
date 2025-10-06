@@ -1,44 +1,66 @@
-// Importo el módulo Express que me permite crear el servidor web de forma sencilla
+// ==========================
+// app.js - Servidor completo
+// ==========================
+
+// 1️⃣ Importo módulos necesarios
+// Express me permite crear el servidor web de forma sencilla
 const express = require("express");
 
-// Importo la función que me conecta a la base de datos MongoDB
+// Importo la función que me conecta a MongoDB
 const dbconnect = require("./config");
 
-// Importo las rutas de usuario que contienen el registro y login
+// Importo las rutas de usuario (registro y login)
 const userRoutes = require("./routes/user");
 
-// Creo la aplicación Express que será mi servidor
+// ==========================
+// 2️⃣ Creo la aplicación Express
+// ==========================
 const app = express();
 
-// Configuro Express para que pueda leer datos en formato JSON del body de las peticiones
-// Esto es necesario para recibir el usuario y contraseña desde el cliente
+// ==========================
+// 3️⃣ Configuro Express para leer JSON en el body
+// Esto es necesario para poder recibir datos desde los formularios o Postman
+// ==========================
 app.use(express.json());
 
-// Le indico a mi servidor que todas las rutas que empiecen con /api/users
-// serán manejadas por el archivo user.js que está en la carpeta routes
+// ==========================
+// 4️⃣ Configuro Express para servir archivos estáticos (frontend)
+// Le indico que todos los archivos de la carpeta "public" estén disponibles
+// Esto incluye login.html, styles.css y script.js
+// ==========================
+app.use(express.static('public'));
+
+// ==========================
+// 5️⃣ Rutas de la API
+// Todas las rutas que empiecen con /api/users las manejo con userRoutes
+// ==========================
 app.use("/api/users", userRoutes);
 
-// Creo una ruta raíz para verificar que el servidor está funcionando
+// ==========================
+// 6️⃣ Ruta raíz para abrir directamente la página de inicio
+// Si ingreso a http://localhost:3005 cargará login.html
+// ==========================
 app.get("/", (req, res) => {
-    // Envío un mensaje de bienvenida al acceder a la raíz del servidor
-    res.send({
-        mensaje: "API de autenticación funcionando correctamente",
-        endpoints: {
-            registro: "POST /api/users/register",
-            login: "POST /api/users/login"
-        }
-    });
+    // Envío el archivo login.html
+    res.sendFile(__dirname + '/public/login.html');
 });
 
-// Defino el puerto en el que escuchará mi servidor
+// ==========================
+// 7️⃣ Defino el puerto en el que el servidor escuchará
+// ==========================
 const PORT = 3005;
 
-// Pongo mi servidor a escuchar peticiones en el puerto definido
+// ==========================
+// 8️⃣ Pongo el servidor a escuchar peticiones
+// Y muestro mensajes en consola para verificar
+// ==========================
 app.listen(PORT, () => {
     console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
     console.log(`📝 Endpoint de registro: http://localhost:${PORT}/api/users/register`);
     console.log(`🔐 Endpoint de login: http://localhost:${PORT}/api/users/login`);
 });
 
-// Ejecuto la conexión a la base de datos MongoDB
+// ==========================
+// 9️⃣ Conecto a la base de datos MongoDB
+// ==========================
 dbconnect();

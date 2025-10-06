@@ -11,7 +11,13 @@ const dbconnect = () => {
     // 127.0.0.1 es la dirección local (localhost)
     // 27017 es el puerto por defecto de MongoDB
     // loginBd es el nombre que le di a mi base de datos
-    mongoose.connect("mongodb://127.0.0.1:27017/loginBd")
+    mongoose.connect("mongodb://127.0.0.1:27017/loginBd", {
+        // ✨ Añadimos estas dos opciones para evitar las advertencias de deprecación (DeprecationWarning)
+        // 1. Usa el nuevo parser de URLs
+        useNewUrlParser: true,
+        // 2. Usa el nuevo motor de Server Discovery and Monitoring
+        useUnifiedTopology: true,
+    })
         .then(() => {
             // Si la conexión es exitosa, muestro este mensaje en la consola
             console.log("✅ Conexión exitosa a MongoDB");

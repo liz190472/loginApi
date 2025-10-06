@@ -4,13 +4,16 @@
   "description": "API REST para registro y autenticación de usuarios",
   "main": "app.js",
   "scripts": {
+    "predev": "fuser -k 3005/tcp 2>/dev/null || true",
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "stop": "fuser -k 3005/tcp"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "express": "^4.18.2",
     "mongoose": "^5.13.20"
   },
